@@ -1,0 +1,1295 @@
+/* ==========================================================================
+   Refined Engineering Portfolio — Apple / Sony-Inspired Industrial Aesthetic
+   Palette:
+   - Canvas & Surfaces: #ffffff / #f5f5f7
+   - Ink & Hardware:    #000000 / #1d1d1f
+   - Secondary Ink:     #555860
+   - Signature Accent:  #0070d1 (Sony Blue)
+   ========================================================================== */
+
+:root {
+  --black: #000000;
+  --ink: #1d1d1f;
+  --ink-muted: #555860;
+  --surface: #ffffff;
+  --surface-alt: #f5f5f7;
+  --accent: #0070d1;
+  --accent-soft: rgba(0, 112, 209, 0.08);
+  --hairline: #e5e5e7;
+  --hairline-strong: #c7c7cc;
+  --ease: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-slow: 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  margin: 0;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--black);
+}
+
+p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.mono-label {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Top Bar & Scroll Progress
+   ========================================================================== */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: var(--accent);
+  transition: width 80ms linear;
+}
+
+.topbar-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  color: var(--black);
+}
+
+.wordmark-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  display: inline-block;
+  transition: transform var(--ease);
+}
+
+.wordmark:hover .wordmark-dot {
+  transform: scale(1.25);
+}
+
+.wordmark-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding-left: 0.7rem;
+  border-left: 1px solid var(--hairline-strong);
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.topbar-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: color var(--ease);
+}
+
+.topbar-link:hover {
+  color: var(--accent);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.filter-tab {
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: color var(--ease), background-color var(--ease), border-color var(--ease);
+}
+
+.filter-tab:hover {
+  color: var(--black);
+  border-color: var(--black);
+}
+
+.filter-tab.active {
+  background-color: var(--black);
+  color: var(--surface);
+  border-color: var(--black);
+}
+
+/* ==========================================================================
+   Dedicated 7-Project Index & Discovery Grid
+   ========================================================================== */
+
+.project-index-section {
+  padding: 2.75rem 0 3rem;
+  background-color: var(--surface-alt);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.index-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.index-header h1 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  margin-top: 0.35rem;
+}
+
+.project-index-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.index-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.index-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--black);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+.index-card.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.index-card-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #111115;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.index-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.index-card:hover .index-card-thumb img {
+  transform: scale(1.04);
+}
+
+.index-card-num {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.45rem;
+  background-color: rgba(0, 0, 0, 0.84);
+  color: #ffffff;
+  border-left: 2px solid var(--accent);
+}
+
+.index-card.is-active .index-card-num {
+  background-color: var(--accent);
+  border-left-color: #ffffff;
+}
+
+.index-card-body {
+  padding: 0.85rem 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.index-card-cat {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.index-card-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--black);
+}
+
+/* ==========================================================================
+   Persistent Interactive Project Switcher Bar
+   ========================================================================== */
+
+.project-switcher-bar {
+  position: sticky;
+  top: 64px;
+  z-index: 35;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.switcher-inner {
+  min-height: 54px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.switcher-back {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--surface-alt);
+  transition: border-color var(--ease), color var(--ease);
+}
+
+.switcher-back:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.switcher-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.switcher-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.34rem 0.62rem;
+  border: 1px solid var(--hairline);
+  background-color: var(--surface);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color var(--ease), color var(--ease), background-color var(--ease);
+}
+
+.switcher-pill:hover {
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.switcher-pill.active {
+  background-color: var(--black);
+  border-color: var(--black);
+  color: #ffffff;
+}
+
+.switcher-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.switcher-arrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--surface);
+  color: var(--black);
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+}
+
+.switcher-arrow:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.switcher-pos {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  min-width: 36px;
+  text-align: center;
+}
+
+.case-bottom-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.bottom-nav-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--surface);
+  color: var(--black);
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+}
+
+.bottom-nav-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bottom-nav-index {
+  background-color: var(--black);
+  border-color: var(--black);
+  color: #ffffff;
+}
+
+.bottom-nav-index:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Scroll Reveal Animation
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--ease-slow), transform var(--ease-slow);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Case Studies — Alternating Architectural Layouts
+   ========================================================================== */
+
+.case-studies {
+  padding: 1rem 0 4.5rem;
+}
+
+.case-study {
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.case-study:last-child {
+  border-bottom: 0;
+}
+
+.case-header {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  gap: 1.75rem;
+  align-items: baseline;
+  margin-bottom: 2.25rem;
+}
+
+.case-index {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--black);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.35rem;
+  width: fit-content;
+}
+
+.case-title-block h2 {
+  font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+  margin: 0.35rem 0 0.4rem;
+}
+
+.case-subtitle {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.case-year-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+}
+
+/* --- Layout Variant A (Project 02): Wide Stage Left + Rail Right --- */
+.layout-split .case-media-workspace {
+  display: grid;
+  grid-template-columns: 1.48fr 0.52fr;
+  gap: 1.5rem;
+  margin-bottom: 2.75rem;
+  align-items: start;
+}
+
+/* --- Layout Variant B (Project 01): Showcase Stage + Horizontal Filmstrip --- */
+.layout-showcase .case-media-workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 2.75rem;
+}
+
+.layout-showcase .media-stage {
+  aspect-ratio: 16 / 9;
+}
+
+.layout-showcase .rail-grid {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  max-height: none;
+  overflow-y: visible;
+}
+
+/* Stage & Toolbar */
+.media-stage-wrap {
+  background-color: #0b0b0d;
+  border: 1px solid var(--black);
+}
+
+.media-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: #0b0b0d;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.media-stage.is-portrait {
+  aspect-ratio: auto;
+  min-height: 480px;
+  max-height: 640px;
+  padding: 0.75rem 0;
+}
+
+.media-stage.is-portrait video,
+.media-stage.is-portrait img {
+  height: 580px;
+  max-height: 72vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.media-stage img,
+.media-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: stageFade 320ms ease;
+}
+
+.media-stage img {
+  cursor: zoom-in;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.media-stage:hover img {
+  transform: scale(1.015);
+}
+
+@keyframes stageFade {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.stage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.15rem;
+  background-color: #121215;
+  color: #f2f2f4;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stage-caption {
+  font-size: 0.84rem;
+  color: #e5e5ea;
+  line-height: 1.4;
+}
+
+.fullscreen-btn {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.38rem 0.75rem;
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.fullscreen-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--accent);
+}
+
+/* Media Rail */
+.media-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.rail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.rail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  max-height: 450px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.rail-item {
+  display: block;
+  width: 100%;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 2px solid var(--hairline);
+  background-color: #0b0b0d;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity var(--ease), border-color var(--ease), transform var(--ease);
+}
+
+.rail-item:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.rail-item.active {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.rail-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--ease);
+}
+
+.rail-item:hover img {
+  transform: scale(1.04);
+}
+
+.rail-video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background-color: rgba(0, 0, 0, 0.44);
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  transition: background-color var(--ease);
+}
+
+.rail-item:hover .rail-video-overlay {
+  background-color: rgba(0, 0, 0, 0.28);
+}
+
+.rail-video-play {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  transition: transform var(--ease);
+}
+
+.rail-item:hover .rail-video-play {
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Interactive APK Live Demo Frame
+   ========================================================================== */
+
+.rail-app-tile {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background-color: #111115;
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.rail-app-badge {
+  padding: 0.15rem 0.45rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+}
+
+.apk-emulator {
+  width: 100%;
+  height: 100%;
+  min-height: 540px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 1.5rem 2.25rem;
+  background: linear-gradient(135deg, #0d0d10 0%, #17181d 100%);
+}
+
+.phone-bezel {
+  position: relative;
+  width: 292px;
+  height: 520px;
+  background-color: #050507;
+  border-radius: 34px;
+  padding: 12px;
+  border: 2px solid #2c2d35;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-notch {
+  width: 84px;
+  height: 14px;
+  background-color: #050507;
+  border-radius: 0 0 10px 10px;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 24px;
+  background-color: #ffffff;
+}
+
+.apk-side-panel {
+  max-width: 340px;
+  color: #f2f2f4;
+}
+
+.apk-side-panel h4 {
+  color: #ffffff;
+  font-size: 1.4rem;
+  margin: 0.45rem 0 0.6rem;
+}
+
+.apk-side-panel p {
+  color: #b4b6be;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.apk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.apk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.apk-btn:hover {
+  border-color: var(--accent);
+}
+
+.apk-btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   Project 07 Interactive GaitSense + De-FoG Simulator
+   ========================================================================== */
+
+.fog-sim {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--accent);
+  padding: 1.25rem;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.fog-sim[data-tone="warn"] {
+  border-left-color: #d97706;
+}
+
+.fog-sim[data-tone="alert"] {
+  border-left-color: #dc2626;
+  background-color: #fff8f8;
+}
+
+.fog-sim-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.fog-sim-head h4 {
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+
+.fog-sim-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.fog-tab {
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--surface);
+  color: var(--ink-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.38rem 0.7rem;
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease), border-color var(--ease);
+}
+
+.fog-tab:hover {
+  color: var(--black);
+  border-color: var(--black);
+}
+
+.fog-tab.active {
+  background-color: var(--black);
+  border-color: var(--black);
+  color: #ffffff;
+}
+
+.fog-sim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.fog-metric {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.fog-metric-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.fog-metric-val {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--black);
+}
+
+@media (max-width: 680px) {
+  .fog-sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .apk-emulator {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 1.25rem;
+    gap: 1.25rem;
+  }
+
+  .apk-side-panel {
+    text-align: center;
+  }
+
+  .apk-actions {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Asymmetric Case Study Body (Alternating Order)
+   ========================================================================== */
+
+.case-body {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.layout-showcase .case-body {
+  grid-template-columns: 0.92fr 1.08fr;
+}
+
+.layout-showcase .spec-panel {
+  order: -1;
+}
+
+.case-narrative {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.narrative-block h3 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.narrative-block p {
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.35rem;
+}
+
+.tech-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.73rem;
+  font-weight: 500;
+  padding: 0.32rem 0.65rem;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--surface-alt);
+  color: var(--ink);
+  transition: border-color var(--ease), color var(--ease);
+}
+
+.tech-tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Specification Ledger */
+.spec-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-top: 2px solid var(--black);
+}
+
+.spec-panel-head {
+  padding: 0.95rem 1.2rem;
+  background-color: var(--surface-alt);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.spec-panel-head h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.855rem;
+}
+
+.spec-table th,
+.spec-table td {
+  text-align: left;
+  padding: 0.72rem 1.2rem;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+}
+
+.spec-table th {
+  width: 40%;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.spec-table td {
+  color: var(--ink-muted);
+}
+
+.spec-table tr:last-child th,
+.spec-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+  border-top: 1px solid var(--hairline);
+  padding: 1.75rem 0;
+  background-color: var(--surface-alt);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.footer-top {
+  color: var(--black);
+  font-weight: 600;
+  transition: color var(--ease);
+}
+
+.footer-top:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Full-Screen Lightbox
+   ========================================================================== */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.96);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 2rem;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #f2f2f4;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  margin-bottom: 1rem;
+}
+
+.lightbox-close {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.lightbox-close:hover {
+  border-color: var(--accent);
+  background-color: var(--accent);
+}
+
+.lightbox-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.lightbox-stage img {
+  max-height: 100%;
+  max-width: calc(100% - 120px);
+  object-fit: contain;
+}
+
+.lightbox-nav {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.lightbox-nav:hover {
+  border-color: var(--accent);
+  background-color: var(--accent);
+}
+
+.lightbox-caption {
+  text-align: center;
+  color: #e5e5ea;
+  font-size: 0.88rem;
+  margin-top: 1rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .project-index-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .layout-split .case-media-workspace,
+  .case-body,
+  .layout-showcase .case-body {
+    grid-template-columns: 1fr;
+  }
+
+  .layout-showcase .spec-panel {
+    order: 0;
+  }
+
+  .case-header {
+    grid-template-columns: 80px 1fr;
+  }
+
+  .case-year-pill {
+    grid-column: 2;
+    width: fit-content;
+  }
+
+  .rail-grid,
+  .layout-showcase .rail-grid {
+    grid-template-columns: repeat(4, 1fr);
+    max-height: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    padding: 0 1.15rem;
+  }
+
+  .topbar-inner {
+    height: auto;
+    padding: 0.85rem 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-switcher-bar {
+    position: static;
+  }
+
+  .project-index-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wordmark-sub {
+    display: none;
+  }
+
+  .case-header {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .rail-grid,
+  .layout-showcase .rail-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lightbox {
+    padding: 1rem;
+  }
+
+  .lightbox-stage img {
+    max-width: calc(100% - 88px);
+  }
+
+  .lightbox-nav {
+    width: 36px;
+    height: 36px;
+  }
+}

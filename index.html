@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aswin V K — Hardware &amp; Thermal Engineering</title>
+  <meta name="description" content="Engineering portfolio of Aswin V K showcasing 7 hardware, cold-chain, robotics, IoT, and biomedical ML projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=12" />
+</head>
+<body>
+  <!-- Sticky Header with Scroll Progress Hairline -->
+  <header class="topbar" id="top">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="container topbar-inner">
+      <a href="#top" class="wordmark">
+        <span class="wordmark-dot"></span>
+        <span>ASWIN V K</span>
+        <span class="wordmark-sub">HARDWARE &amp; EMBEDDED SYSTEMS</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Primary Navigation">
+        <a href="#projectIndexSection" class="topbar-link">All Projects (<span id="totalProjectsCount">7</span>)</a>
+        <a href="#activeCaseStudy" class="topbar-link" id="navCurrentProject">Viewing 02</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Dedicated Project Index & Discovery Section (All 7 Projects Visible) -->
+    <section class="project-index-section" id="projectIndexSection" aria-label="Project Index">
+      <div class="container">
+        <div class="index-header">
+          <div>
+            <span class="mono-label">ENGINEERING ARCHIVE · <span id="visibleCountBadge">7 PROJECTS</span></span>
+            <h1>Selected Hardware &amp; Embedded Projects</h1>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filter projects by domain">
+            <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (7)</button>
+            <button class="filter-tab" data-filter="vapor-compression" role="tab" aria-selected="false">Vapor-Compression</button>
+            <button class="filter-tab" data-filter="thermoelectric" role="tab" aria-selected="false">Thermoelectric</button>
+            <button class="filter-tab" data-filter="robotics-acoustics" role="tab" aria-selected="false">Acoustics &amp; Robotics</button>
+            <button class="filter-tab" data-filter="iot-hardware" role="tab" aria-selected="false">IoT &amp; Smart Apps</button>
+            <button class="filter-tab" data-filter="biomedical-ml" role="tab" aria-selected="false">Biomedical &amp; ML</button>
+          </div>
+        </div>
+
+        <!-- Balanced 7-Project Thumbnail Grid -->
+        <div class="project-index-grid" id="projectIndexGrid"></div>
+      </div>
+    </section>
+
+    <!-- Persistent Interactive Project Selector Bar -->
+    <div class="project-switcher-bar" id="projectSwitcherBar" aria-label="Quick Project Switcher">
+      <div class="container switcher-inner">
+        <a href="#projectIndexSection" class="switcher-back" id="backToIndexBtn">↑ All Projects</a>
+
+        <div class="switcher-numbers" id="switcherNumbers" role="tablist" aria-label="Switch project 01 to 07"></div>
+
+        <div class="switcher-arrows">
+          <button type="button" class="switcher-arrow" id="prevProjectBtn" aria-label="Previous project">← Prev</button>
+          <span class="switcher-pos" id="switcherPos">1 / 7</span>
+          <button type="button" class="switcher-arrow" id="nextProjectBtn" aria-label="Next project">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Project Case Study -->
+    <section class="case-studies" id="activeCaseStudy" aria-label="Selected Engineering Case Study">
+      <div class="container" id="caseStudiesContainer"></div>
+      <div class="container case-bottom-nav">
+        <button type="button" class="bottom-nav-btn" id="bottomPrevBtn">← Previous Project</button>
+        <a href="#projectIndexSection" class="bottom-nav-btn bottom-nav-index">↑ Back to All Projects</a>
+        <button type="button" class="bottom-nav-btn" id="bottomNextBtn">Next Project →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="currentYear"></span> Aswin V K · Hardware &amp; Embedded Systems</span>
+      <a href="#top" class="footer-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-screen image viewer" hidden>
+    <div class="lightbox-bar">
+      <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close full-screen viewer">Close (Esc)</button>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">←</button>
+      <img id="lightboxImg" src="" alt="" />
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">→</button>
+    </div>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script src="js/projects-data.js?v=12"></script>
+  <script src="js/main.js?v=12"></script>
+</body>
+</html>
